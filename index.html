@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="VISHNU Daksh's World is a small 3D open-world action game for phones in English. Loading screen and home menu with customisation and settings, then walk, run, jump, sit, kick, drive cars, buses, trains, army vehicles and planes, fight gangsters with guns, escape police, finish missions and buy weapons. Blocky graphics in a dream city with highways, flyovers, an airport, a lake and mountains, similar in genre to open-world crime games.">
+<title>VISHNU Daksh's World</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="g">
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+<canvas id="map" class="a" width="208" height="208"></canvas>
+<div id="badge" class="a"><span id="lvl">Lv. 1</span><span>VISHNU Daksh</span><span id="money"></span><span id="stars"></span></div>
+<div id="stat" class="a"><div id="hpb"><div id="hp"></div></div><div id="hpn"></div><div id="ammo"></div></div>
+<div id="top" class="a"><button id="mapb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg><b>Map</b></button><button id="shopb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 3h3l3 12h11l3-9H7" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="9" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg><b>Shop</b></button><button id="rewb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 8h8v3H3zM13 8h8v3h-8zM4 12h7v9H4zM13 12h7v9h-7zM11 7Q4 6 7 3t5 4q2-7 5-4t-4 4z"/></svg><b>Rewards</b></button><button id="setb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5M4 4l4 4M16 16l4 4M20 4l-4 4M8 16l-4 4" stroke="currentColor" stroke-width="3"/></svg><b>Settings</b></button><button id="menub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><b>Pause</b></button></div>
+<div id="mis" class="a"><i>!</i><div><strong>Main Mission</strong><span id="mtext"></span></div></div>
+<div id="safe" class="a" hidden>SAFE HOUSE</div>
+<canvas id="speedo" class="a" width="184" height="184" hidden></canvas>
+<div id="wheel" hidden><i></i></div><div id="stick" class="a"><div id="knob"></div><b>Move</b></div>
+<button id="use" class="a" hidden></button>
+<button id="car" class="a r" aria-label="Enter Vehicle"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="4" r="2.2"/><path d="M2 8h6l3 3-1 1.500L8 11v11H6v-6H5v6H3V9zM12 14l2-5h6l2 5v6h-2v-2h-6v2h-2zm2 0h6l-1-3h-4zm0 2v1h2v-1zm4 0v1h2v-1z"/></svg><b>Enter Vehicle</b></button><button id="horn" class="a r" aria-label="Horn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 9h4l8-5v16l-8-5H3zM17 8q4 4 0 8M19.500 5q6 7 0 14" stroke="currentColor" stroke-width="1.6"/></svg><b>Horn</b></button><button id="cam" class="a r" aria-label="Camera"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.6" fill="#14182a"/></svg><b>Camera</b></button><button id="doors" class="a r" aria-label="Open Doors"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 2h14v20H5zm2 2v16h4V4zm6 0v16h4V4z"/></svg><b>Open Doors</b></button>
+<button id="jump" class="a r" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="14" cy="4" r="2.3"/><path d="M4 9l5-3 5 2 2 4 4 1-1 2-5-1-2-2-2 4 4 3-2 5-2-1 1-4-5-3 2-5-3 2z"/></svg><b>Jump</b></button><button id="kick" class="a r" aria-label="Punch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 11V8a1.5 1.5 0 013 0V6.5a1.5 1.5 0 013 0V6a1.5 1.5 0 013 0v1a1.5 1.5 0 013 0v7c0 4-3 6-6 6s-5-1.500-7-5l-2-3c0-2 2-2 3-1z"/></svg><b>Punch</b></button><button id="run" class="a r" aria-label="Sprint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="15" cy="4" r="2.3"/><path d="M6 10l4-4 5 1 2 4 4 1-.5 2-5-1-1.500-2-2 4 3 3v6h-2v-5l-4-3-2 5H2v-2h4l3-8-2 2z"/></svg><b>Sprint</b></button><button id="sit" class="a r" aria-label="Sit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="9" cy="4" r="2.3"/><path d="M7 8h4l1 6h6l2 7h-2.500l-1.500-5H9zM4 12h2v7h8v2H4z"/></svg><b>Sit</b></button><button id="wpn" class="a r" aria-label="Weapon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 7h19v5h-8l-1 2H9l-2 6H3l2-8H2z"/></svg><b>Weapon</b></button><button id="fire" class="a r" aria-label="Fire"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v7M12 16v7M1 12h7M16 12h7" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6"/></svg><b>Fire</b></button>
+<button id="left" class="a pad" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg><b>Left</b></button><button id="right" class="a pad" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg><b>Right</b></button><button id="rev" class="a pedal brk" aria-label="Brake"><i></i><b>Brake</b></button><button id="gas" class="a pedal acc" aria-label="Accelerate"><i></i><b>Accelerate</b></button>
+<div id="msg" class="a"></div>
+</div>
+<div id="editor" class="a" hidden><div id="etabs"></div><div id="einfo"></div><div><button id="esmall">Smaller</button><button id="ebig">Bigger</button><button id="ereset">Reset</button><button id="edone">Save</button></div></div>
+<div id="pause" class="ov" hidden><h1>Paused</h1><button id="resume">Resume</button><button id="pctl">Customize Controls</button><button id="pmain">Main Menu</button></div>
+<div id="rewards" class="ov" hidden><h1>Daily Rewards</h1><p id="rtext"></p><button id="claim">Claim reward</button><button id="rclose">Close</button></div>
+<div id="shop" class="ov" hidden><h1>Shop</h1><p id="sm"></p><div id="items"></div><button id="close">Back to game</button></div>
+<div id="home" hidden><h1 class="t">VISHNU Daksh's World</h1>
+<div id="menu"><button id="go">Play</button><button data-tab="custom">Customise</button><button data-tab="missions">Missions</button><button data-tab="settings">Settings</button><button id="homeshop">Shop</button><button data-tab="help">Instructions</button></div>
+<div id="panel"></div></div>
+<div id="bigmap" hidden><canvas id="mc2"></canvas><div id="mapbar"><button id="zin">+</button><button id="zout">−</button><button id="zme">My location</button><button id="mclose">Close</button></div>
+<div id="legend">H hospital · G gun shop · F food · ⌂ home · P police · S safe house · T train station · <b>yellow</b> mission · <b>purple</b> your marker. Tap to place a marker.</div></div>
+<div id="help" class="ov" hidden><h1>How to play</h1><div id="helptext"></div><button id="helpok">Got it, play</button></div>
+<div id="load"><img id="bg" alt=""><div id="art"><img alt="Daksh Dream's City" src="assets/img/loading.jpg"><svg id="credit" viewBox="0 0 1672 941" preserveAspectRatio="none"><text x="1185" y="405">Developed by Vishnu</text><text x="1185" y="485">Daksh</text></svg><div id="bar"><div id="fill"></div></div><div id="pct">0%</div></div></div>
+</div>
+<script src="js/orientation.js"></script>
+<script src="js/loading.js"></script>
+<script src="assets/data/models.js"></script>
+<script src="assets/data/characters.js"></script>
+<script src="assets/data/skins.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+document.getElementById('bg').src=document.querySelector('#art img').src;document.getElementById('load').addEventListener('pointerdown',()=>{try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}})
